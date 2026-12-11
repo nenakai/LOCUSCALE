@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LOCUSCALE</title>
+    <link rel="icon" type="image/png" href="locuscale-icon.png">
+    <link rel="stylesheet" href="design.css?v=6">
+    <script defer src="script.js?v=4"></script>
+</head>
+<body>
+    <main class="chat">
+        <header class="chat-header">
+            <img class="brand-icon" src="locuscale-icon.png" alt="" width="44" height="44">
+            <div>
+                <h1>LOCUSCALE</h1>
+                <p>Графики и диаграммы по текстовому запросу</p>
+            </div>
+        </header>
+
+        <section class="thread" id="thread" aria-label="Диалог" tabindex="0">
+            <div class="thread-inner">
+                <div class="welcome" id="welcome">
+                    <img class="welcome-icon" src="locuscale-icon.png" alt="" width="55" height="55">
+                    <h2>Что построим?</h2>
+                    <p>Опиши график, введи формулу или перечисли данные.</p>
+                    <div class="examples" aria-label="Примеры запросов">
+                        <button class="example" type="button">Нарисуй гиперболу</button>
+                        <button class="example" type="button">Покажи логарифм до десяти</button>
+                        <button class="example" type="button">y = 2x + 1</button>
+                        <button class="example" type="button" data-request="Построй точки (1; 2), (2; 4,1), (3; 5,8), (4; 8,2), (5; 9,9) и добавь линейную аппроксимацию.">Точки и аппроксимация</button>
+                        <button class="example" type="button" data-request="Сделай столбчатую диаграмму и таблицу продаж по месяцам. Январь — 12, февраль — 18, март — 15, апрель — 25. Посчитай среднее.">Столбчатая диаграмма</button>
+                    </div>
+                </div>
+                <div class="messages" id="messages" role="log" aria-label="Сообщения"></div>
+            </div>
+        </section>
+
+        <form class="composer" id="composer" novalidate>
+            <label class="sr-only" for="request">Запрос для построения графика</label>
+            <div class="composer-row">
+                <textarea id="request" rows="1" maxlength="1000" placeholder="Напиши, какой график построить…" aria-describedby="input-hint"></textarea>
+                <button class="send" id="send" type="submit">Отправить <span aria-hidden="true">↑</span></button>
+            </div>
+            <p class="input-hint" id="input-hint">Enter — отправить · Shift + Enter — новая строка</p>
+        </form>
+    </main>
+</body>
+</html>
